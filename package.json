@@ -1,0 +1,23 @@
+{
+  "name": "vedaai-assessment-creator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI Assessment Creator for the VedaAI full-stack hiring assignment.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/api & npm run dev --workspace apps/web",
+    "dev:api": "npm run build --workspace packages/shared && npm run dev --workspace apps/api",
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev:worker": "npm run build --workspace packages/shared && npm run worker --workspace apps/api",
+    "build": "npm run build --workspace packages/shared && npm run build --workspace apps/api && npm run build --workspace apps/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace packages/shared && npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
